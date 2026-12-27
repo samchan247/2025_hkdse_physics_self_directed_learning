@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025 HKDSE Physics — Self-Directed Learning & Interactive Practice</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Blank Input States */
+    .blank-input {
+      transition: all 0.2s ease;
+    }
+    .blank-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+      border-color: #2563eb;
+    }
+    .blank-correct {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+    }
+    .blank-incorrect {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* Reason Bracket Selector */
+    .reason-btn {
+      font-family: 'Inter', monospace;
+      transition: all 0.15s ease;
+    }
+    .reason-btn:hover {
+      background-color: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .reason-correct {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+    .reason-incorrect {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #b91c1c !important;
+    }
+
+    /* Print Styling for Student Practice Worksheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-block {
+        display: block !important;
+      }
+      #worksheet-section {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .worksheet-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 16px !important;
+        padding: 14px !important;
+      }
+      #worksheet-answer-key {
+        page-break-before: always;
+        break-before: page;
+        padding-top: 12px;
+      }
+      svg {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-24">
+
+  <!-- Sticky Top Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          PHY
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            2025 HKDSE Physics — Interactive Self-Directed Learning
+          </h1>
+          <p class="text-xs text-slate-500">
+            Paper 1B Diagram-Rich Structured Questions • Step-by-Step Guided Practice
+          </p>
+        </div>
+      </div>
+
+      <!-- Progress & Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Score Pill -->
+        <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+          <span class="text-xs font-semibold text-slate-600">Mastery:</span>
+          <span id="score-badge" class="text-xs font-bold text-indigo-700">0 / 16</span>
+          <div class="w-16 sm:w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Toggle Symbol Keypad Button -->
+        <button
+          id="toggle-keypad-btn"
+          type="button"
+          onclick="toggleFloatingKeypad()"
+          class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition shadow-xs"
+        >
+          <span>∠ ≡ ≅ 數學符號鍵盤</span>
+        </button>
+
+        <!-- Check All Answers -->
+        <button
+          type="button"
+          onclick="checkAllAnswers()"
+          class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+        >
+          Check All Answers
+        </button>
+
+        <!-- Jump to Printable Worksheet -->
+        <a
+          href="#worksheet-section"
+          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+        >
+          Worksheet
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast-banner"
+    class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 transition-opacity"
+  >
+    Copied symbol to clipboard! Click any input box to paste or insert directly.
+  </div>
+
+  <!-- Collapsible Floating Categorized Symbol Keypad -->
+  <div
+    id="floating-keypad"
+    class="no-print hidden fixed bottom-4 right-4 z-50 w-[94vw] max-w-md bg-white rounded-2xl shadow-2xl border border-slate-300 overflow-hidden"
+  >
+    <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-bold">HKDSE Math & Physics Symbol Keypad</span>
+      </div>
+      <button
+        type="button"
+        onclick="toggleFloatingKeypad()"
+        class="text-slate-300 hover:text-white text-sm font-bold px-2 py-0.5 rounded-lg hover:bg-slate-700"
+        aria-label="Close Keypad"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="grid grid-cols-4 bg-slate-100 border-b border-slate-200 text-xs font-semibold">
+      <button type="button" onclick="switchKeypadTab('geo')" id="tab-geo" class="py-2 px-1 text-center bg-white text-indigo-700 border-b-2 border-indigo-600">
+        幾何與角度
+      </button>
+      <button type="button" onclick="switchKeypadTab('alg')" id="tab-alg" class="py-2 px-1 text-center text-slate-600 hover:text-slate-900">
+        代數與比較
+      </button>
+      <button type="button" onclick="switchKeypadTab('log')" id="tab-log" class="py-2 px-1 text-center text-slate-600 hover:text-slate-900">
+        邏輯與集合
+      </button>
+      <button type="button" onclick="switchKeypadTab('sup')" id="tab-sup" class="py-2 px-1 text-center text-slate-600 hover:text-slate-900">
+        次方與下標
+      </button>
+    </div>
+
+    <!-- Symbol Grid -->
+    <div id="keypad-grid" class="p-3 grid grid-cols-6 gap-1.5 bg-white">
+      <!-- Populated dynamically by JS -->
+    </div>
+    <div class="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+      <span>Inserts at cursor in active input box</span>
+      <button type="button" onclick="insertTemplatePower()" class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200">
+        Insert aⁿ Template
+      </button>
+    </div>
+  </div>
+
+  <!-- Reason / Principle Popover Menu (Shared Dynamic Overlay) -->
+  <div
+    id="reason-popover"
+    class="no-print hidden fixed z-50 w-80 max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-300 p-3"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Select Physics Principle / Reason</span>
+      <button type="button" onclick="closeReasonPopover()" class="text-slate-400 hover:text-slate-700 text-xs font-bold px-1.5">✕</button>
+    </div>
+    <div id="reason-options-list" class="flex flex-col gap-1.5">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+
+    <!-- Intro Banner -->
+    <section class="no-print bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+          <span>2025 HKDSE Physics • Compulsory Part</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Guided Step-by-Step Problem Solving with Live Diagrams</h2>
+        <p class="text-sm text-slate-600 max-w-3xl">
+          Each question displays its official SVG physics diagram directly alongside structured reasoning steps. Fill in the numerical values, units, and <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">( )</code> principle selectors, use progressive hints if stuck, and print the clean Student Practice Worksheet below.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="resetAllProgress()"
+          class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition"
+        >
+          Reset Progress
+        </button>
+      </div>
+    </section>
+
+    <!-- Questions Container (Populated by JS with Side-by-Side Question + SVG Diagram) -->
+    <div id="questions-container" class="space-y-8 no-print"></div>
+
+    <!-- Consolidated Printable Student Practice Worksheet -->
+    <section id="worksheet-section" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Self-Study & Classroom Handout</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">2025 HKDSE Physics — Student Practice Worksheet</h2>
+          <p class="text-sm text-slate-500 mt-1">Name: ________________________ &nbsp;&nbsp; Class: ________ &nbsp;&nbsp; Date: ______________</p>
+        </div>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="no-print px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm flex items-center gap-2 transition"
+        >
+          <span>🖨️ Print Worksheet</span>
+        </button>
+      </div>
+
+      <!-- Deduplicated Question Bank with Side-by-Side SVG Diagrams & Writing Space -->
+      <div id="worksheet-questions" class="space-y-6"></div>
+
+      <!-- Separated Answer Key Section -->
+      <div id="worksheet-answer-key" class="pt-6 border-t-2 border-dashed border-slate-300">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Answer Key — 2025 HKDSE Physics Worksheet</h3>
+            <p class="text-xs text-slate-500">Official HKEAA Marking Scheme Final Answers & Reference Values ($g = 9.81\text{ m s}^{-2}$)</p>
+          </div>
+          <button
+            type="button"
+            onclick="toggleWorksheetAnswers()"
+            id="toggle-ws-ans-btn"
+            class="no-print px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+          >
+            Hide / Show Key on Screen
+          </button>
+        </div>
+        <div id="worksheet-answers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. SVG DIAGRAMS REGISTRY (Crisp, Labeled, Responsive Inline SVGs)
+    // =========================================================================
+    const SVG_DIAGRAMS = {
+      q1: `
+        <svg viewBox="0 0 460 270" class="w-full h-auto max-h-72 mx-auto select-none" role="img" aria-label="Projectile motion from a moving trolley">
+          <defs>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <!-- Background Grid -->
+          <rect x="0" y="0" width="460" height="270" rx="12" fill="#f8fafc"/>
+          <!-- Ground Line -->
+          <line x1="20" y1="230" x2="440" y2="230" stroke="#475569" stroke-width="3"/>
+          <path d="M 30 230 L 22 240 M 60 230 L 52 240 M 90 230 L 82 240 M 120 230 L 112 240 M 150 230 L 142 240 M 180 230 L 172 240 M 210 230 L 202 240 M 240 230 L 232 240 M 270 230 L 262 240 M 300 230 L 292 240 M 330 230 L 322 240 M 360 230 L 352 240 M 390 230 L 382 240 M 420 230 L 412 240" stroke="#94a3b8" stroke-width="1.5"/>
+
+          <!-- Level of Projection Dashed Line -->
+          <line x1="35" y1="168" x2="425" y2="168" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5"/>
+          <text x="330" y="160" font-size="11" fill="#475569" font-weight="600">level of projection</text>
+
+          <!-- Parabolic Trajectory of Bead -->
+          <path d="M 95 168 Q 220 22 345 168" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+
+          <!-- Bead at Max Height -->
+          <circle cx="220" cy="95" r="5" fill="#dc2626"/>
+          <line x1="220" y1="95" x2="262" y2="95" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+          <text x="188" y="80" font-size="11" fill="#1e293b" font-weight="700">Max height (v<tspan dy="3" font-size="9">y</tspan><tspan dy="-3"> = 0)</tspan></text>
+          <text x="266" y="99" font-size="11" fill="#2563eb" font-weight="700">v<tspan dy="3" font-size="9">x</tspan><tspan dy="-3"> = 2 m s⁻¹</tspan></text>
+
+          <!-- Initial Trolley (t = 0) -->
+          <rect x="45" y="182" width="100" height="32" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <circle cx="68" cy="221" r="9" fill="#334155"/>
+          <circle cx="122" cy="221" r="9" fill="#334155"/>
+          <!-- Device P -->
+          <rect x="87" y="168" width="16" height="14" rx="2" fill="#4f46e5"/>
+          <text x="72" y="202" font-size="11" fill="#0f172a" font-weight="700">Trolley (t = 0)</text>
+          <text x="64" y="179" font-size="12" fill="#4f46e5" font-weight="800">P</text>
+
+          <!-- Bead at Launch & Vertical Velocity Arrow -->
+          <circle cx="95" cy="164" r="5" fill="#dc2626"/>
+          <line x1="95" y1="158" x2="95" y2="112" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+          <text x="26" y="128" font-size="12" fill="#dc2626" font-weight="700">u<tspan dy="3" font-size="9">y</tspan><tspan dy="-3"> = 5 m s⁻¹</tspan></text>
+
+          <!-- Trolley Velocity Arrow -->
+          <line x1="150" y1="198" x2="195" y2="198" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+          <text x="152" y="216" font-size="11" fill="#2563eb" font-weight="700">2 m s⁻¹</text>
+
+          <!-- Final Trolley Position (Landing) -->
+          <rect x="295" y="182" width="100" height="32" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <circle cx="318" cy="221" r="9" fill="#64748b"/>
+          <circle cx="372" cy="221" r="9" fill="#64748b"/>
+          <rect x="337" y="168" width="16" height="14" rx="2" fill="#6366f1"/>
+          <text x="322" y="202" font-size="11" fill="#334155" font-weight="600">Trolley (t)</text>
+          <text x="357" y="179" font-size="12" fill="#4f46e5" font-weight="800">P</text>
+          <circle cx="345" cy="164" r="5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      q2: `
+        <svg viewBox="0 0 460 280" class="w-full h-auto max-h-72 mx-auto select-none" role="img" aria-label="Velocity-time graph of object K">
+          <defs>
+            <marker id="axisArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="280" rx="12" fill="#f8fafc"/>
+
+          <!-- Top Mini Schematic of Object K -->
+          <rect x="195" y="14" width="24" height="16" rx="3" fill="#4f46e5"/>
+          <text x="203" y="26" font-size="11" fill="#fff" font-weight="700">K</text>
+          <line x1="120" y1="30" x2="340" y2="30" stroke="#475569" stroke-width="2"/>
+          <circle cx="207" cy="30" r="3" fill="#dc2626"/>
+          <text x="203" y="43" font-size="10" fill="#dc2626" font-weight="700">O</text>
+          <text x="122" y="23" font-size="10" fill="#475569" font-weight="600">← left (−)</text>
+          <text x="292" y="23" font-size="10" fill="#475569" font-weight="600">right (+) →</text>
+
+          <!-- Graph Grid Area: x from 70 to 410 (34px per 1s), y from 60 to 250 (y=186 is v=0, 6.2px per 1 m/s) -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <!-- Horizontal grid lines: v = 20, 15, 10, 5, 0, -5, -10 -->
+            <line x1="70" y1="62" x2="410" y2="62"/>
+            <line x1="70" y1="93" x2="410" y2="93"/>
+            <line x1="70" y1="124" x2="410" y2="124"/>
+            <line x1="70" y1="155" x2="410" y2="155"/>
+            <line x1="70" y1="217" x2="410" y2="217"/>
+            <line x1="70" y1="248" x2="410" y2="248"/>
+            <!-- Vertical grid lines: t = 1 to 10 -->
+            <line x1="104" y1="55" x2="104" y2="255"/>
+            <line x1="138" y1="55" x2="138" y2="255"/>
+            <line x1="172" y1="55" x2="172" y2="255"/>
+            <line x1="206" y1="55" x2="206" y2="255"/>
+            <line x1="240" y1="55" x2="240" y2="255"/>
+            <line x1="274" y1="55" x2="274" y2="255"/>
+            <line x1="308" y1="55" x2="308" y2="255"/>
+            <line x1="342" y1="55" x2="342" y2="255"/>
+            <line x1="376" y1="55" x2="376" y2="255"/>
+            <line x1="410" y1="55" x2="410" y2="255"/>
+          </g>
+
+          <!-- Shaded Areas under Graph -->
+          <polygon points="70,186 70,248 206,186" fill="#fecaca" fill-opacity="0.45"/>
+          <polygon points="206,186 410,186 410,93" fill="#bbf7d0" fill-opacity="0.55"/>
+
+          <!-- Axes -->
+          <line x1="70" y1="258" x2="70" y2="52" stroke="#1e293b" stroke-width="2" marker-end="url(#axisArrow)"/>
+          <line x1="65" y1="186" x2="428" y2="186" stroke="#1e293b" stroke-width="2" marker-end="url(#axisArrow)"/>
+
+          <!-- Axis Labels -->
+          <text x="16" y="54" font-size="11" fill="#0f172a" font-weight="700">velocity / m s⁻¹</text>
+          <text x="415" y="202" font-size="11" fill="#0f172a" font-weight="700">t / s</text>
+
+          <!-- Y-axis ticks -->
+          <text x="48" y="66" font-size="10" fill="#334155">20</text>
+          <text x="48" y="97" font-size="10" fill="#334155">15</text>
+          <text x="48" y="128" font-size="10" fill="#334155">10</text>
+          <text x="53" y="159" font-size="10" fill="#334155">5</text>
+          <text x="53" y="190" font-size="10" fill="#334155">0</text>
+          <text x="45" y="221" font-size="10" fill="#334155">−5</text>
+          <text x="40" y="252" font-size="10" fill="#334155">−10</text>
+
+          <!-- X-axis ticks -->
+          <text x="101" y="199" font-size="10" fill="#334155">1</text>
+          <text x="135" y="199" font-size="10" fill="#334155">2</text>
+          <text x="169" y="199" font-size="10" fill="#334155">3</text>
+          <text x="203" y="199" font-size="10" fill="#dc2626" font-weight="700">4</text>
+          <text x="237" y="199" font-size="10" fill="#334155">5</text>
+          <text x="271" y="199" font-size="10" fill="#334155">6</text>
+          <text x="305" y="199" font-size="10" fill="#334155">7</text>
+          <text x="339" y="199" font-size="10" fill="#334155">8</text>
+          <text x="373" y="199" font-size="10" fill="#334155">9</text>
+          <text x="404" y="199" font-size="10" fill="#15803d" font-weight="700">10</text>
+
+          <!-- Main Velocity Line from (0, -10) -> (4, 0) -> (10, 15) -->
+          <line x1="70" y1="248" x2="410" y2="93" stroke="#2563eb" stroke-width="3"/>
+          <circle cx="70" cy="248" r="4" fill="#2563eb"/>
+          <circle cx="206" cy="186" r="4" fill="#dc2626"/>
+          <circle cx="410" cy="93" r="4" fill="#15803d"/>
+          <text x="112" y="210" font-size="10" fill="#b91c1c" font-weight="700">Area = −20 m</text>
+          <text x="315" y="168" font-size="10" fill="#15803d" font-weight="700">Area = +45 m</text>
+        </svg>
+      `,
+
+      q3: `
+        <svg viewBox="0 0 460 265" class="w-full h-auto max-h-72 mx-auto select-none" role="img" aria-label="Clock second hand top view and side view free-body diagram">
+          <defs>
+            <marker id="forceArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+            <marker id="blueForceArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="265" rx="12" fill="#f8fafc"/>
+
+          <!-- Left: Top View of Clock -->
+          <text x="72" y="24" font-size="12" fill="#0f172a" font-weight="700">Top View (Clock Face)</text>
+          <circle cx="125" cy="135" r="92" fill="#ffffff" stroke="#334155" stroke-width="4"/>
+          <circle cx="125" cy="135" r="84" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,4"/>
+          <!-- Clock Numbers -->
+          <text x="117" y="62" font-size="13" fill="#1e293b" font-weight="700">12</text>
+          <text x="195" y="140" font-size="13" fill="#1e293b" font-weight="700">3</text>
+          <text x="121" y="218" font-size="13" fill="#1e293b" font-weight="700">6</text>
+          <text x="46" y="140" font-size="13" fill="#1e293b" font-weight="700">9</text>
+          <!-- Hour & Minute Hands -->
+          <line x1="125" y1="135" x2="88" y2="108" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="125" y1="135" x2="178" y2="102" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Second Hand pointing down -->
+          <line x1="125" y1="118" x2="125" y2="202" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="125" cy="135" r="4" fill="#0f172a"/>
+          <!-- Plasticine Q on second hand -->
+          <rect x="120" y="176" width="10" height="8" rx="2" fill="#4f46e5"/>
+          <text x="136" y="184" font-size="11" fill="#4f46e5" font-weight="700">plasticine Q</text>
+          <text x="132" y="158" font-size="10" fill="#64748b" font-weight="600">r</text>
+
+          <!-- Divider Line -->
+          <line x1="238" y1="20" x2="238" y2="245" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+          <!-- Right: Side View Free-Body Diagram -->
+          <text x="275" y="24" font-size="12" fill="#0f172a" font-weight="700">Side View (Free-Body of Q)</text>
+          <!-- Second Hand Horizontal Bar -->
+          <line x1="265" y1="145" x2="435" y2="145" stroke="#64748b" stroke-width="3" stroke-dasharray="4,3"/>
+          <text x="368" y="162" font-size="10" fill="#64748b" font-weight="600">second hand</text>
+
+          <!-- Centre of Clock Axis -->
+          <line x1="425" y1="70" x2="425" y2="215" stroke="#0f172a" stroke-width="2"/>
+          <text x="378" y="62" font-size="11" fill="#0f172a" font-weight="700">centre of clock</text>
+
+          <!-- Plasticine Q Block -->
+          <rect x="305" y="123" width="28" height="20" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+          <text x="314" y="137" font-size="11" fill="#312e81" font-weight="800">Q</text>
+
+          <!-- Normal Reaction Upwards -->
+          <line x1="319" y1="123" x2="319" y2="75" stroke="#2563eb" stroke-width="2.5" marker-end="url(#blueForceArrow)"/>
+          <text x="262" y="70" font-size="11" fill="#2563eb" font-weight="700">normal reaction</text>
+
+          <!-- Weight Downwards -->
+          <line x1="319" y1="133" x2="319" y2="195" stroke="#2563eb" stroke-width="2.5" marker-end="url(#blueForceArrow)"/>
+          <text x="300" y="210" font-size="11" fill="#2563eb" font-weight="700">weight</text>
+
+          <!-- Inward Friction Arrow -->
+          <line x1="333" y1="142" x2="386" y2="142" stroke="#dc2626" stroke-width="2.8" marker-end="url(#forceArrow)"/>
+          <text x="336" y="128" font-size="11" fill="#dc2626" font-weight="800">friction (F<tspan dy="3" font-size="8">c</tspan><tspan dy="-3">)</tspan></text>
+        </svg>
+      `,
+
+      q4: `
+        <svg viewBox="0 0 460 275" class="w-full h-auto max-h-72 mx-auto select-none" role="img" aria-label="Convex lens smartphone projector and ray diagram">
+          <defs>
+            <marker id="rayArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="275" rx="12" fill="#f8fafc"/>
+
+          <!-- Grid Background (1 grid unit = 36px horizontally = 10cm; vertically 24px) -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <!-- Vertical grid lines: x = 40, 76, 112, 148(L), 184, 220, 256, 292, 328, 364(AB), 400 -->
+            <line x1="40" y1="35" x2="40" y2="245"/>
+            <line x1="76" y1="35" x2="76" y2="245"/>
+            <line x1="112" y1="35" x2="112" y2="245"/>
+            <line x1="148" y1="35" x2="148" y2="245"/>
+            <line x1="184" y1="35" x2="184" y2="245"/>
+            <line x1="220" y1="35" x2="220" y2="245"/>
+            <line x1="256" y1="35" x2="256" y2="245"/>
+            <line x1="292" y1="35" x2="292" y2="245"/>
+            <line x1="328" y1="35" x2="328" y2="245"/>
+            <line x1="364" y1="35" x2="364" y2="245"/>
+            <line x1="400" y1="35" x2="400" y2="245"/>
+            <!-- Horizontal grid lines: y = 44, 68, 92, 116, 140(axis), 164, 188, 212, 236 -->
+            <line x1="35" y1="44" x2="415" y2="44"/>
+            <line x1="35" y1="68" x2="415" y2="68"/>
+            <line x1="35" y1="92" x2="415" y2="92"/>
+            <line x1="35" y1="116" x2="415" y2="116"/>
+            <line x1="35" y1="164" x2="415" y2="164"/>
+            <line x1="35" y1="188" x2="415" y2="188"/>
+            <line x1="35" y1="212" x2="415" y2="212"/>
+            <line x1="35" y1="236" x2="415" y2="236"/>
+          </g>
+
+          <!-- Scale Legend -->
+          <line x1="292" y1="24" x2="328" y2="24" stroke="#334155" stroke-width="1.5"/>
+          <line x1="292" y1="20" x2="292" y2="28" stroke="#334155" stroke-width="1.5"/>
+          <line x1="328" y1="20" x2="328" y2="28" stroke="#334155" stroke-width="1.5"/>
+          <text x="265" y="15" font-size="10" fill="#334155" font-weight="600">1 unit = 10 cm</text>
+
+          <!-- Principal Axis -->
+          <line x1="25" y1="140" x2="430" y2="140" stroke="#1e293b" stroke-width="2"/>
+          <text x="382" y="154" font-size="10" fill="#334155" font-weight="600">principal axis</text>
+
+          <!-- Convex Lens L at x = 148 -->
+          <ellipse cx="148" cy="140" rx="6" ry="96" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2"/>
+          <line x1="148" y1="36" x2="148" y2="244" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="144" y="28" font-size="13" fill="#1d4ed8" font-weight="800">L</text>
+
+          <!-- Focus F' at 15 cm = 1.5 units to the right of L => x = 148 + 54 = 202 -->
+          <circle cx="202" cy="140" r="3.5" fill="#1d4ed8"/>
+          <text x="197" y="155" font-size="11" fill="#1d4ed8" font-weight="800">F'</text>
+
+          <!-- Object O (inverted arrow downwards at u = 20 cm = 2 units left of L => x = 76, height = 1 unit = 24px) -->
+          <line x1="76" y1="140" x2="76" y2="162" stroke="#4f46e5" stroke-width="3"/>
+          <polygon points="76,164 72,156 80,156" fill="#4f46e5"/>
+          <text x="58" y="175" font-size="11" fill="#4f46e5" font-weight="800">O (u=20cm)</text>
+
+          <!-- Image AB (erect arrow upwards at v = 60 cm = 6 units right of L => x = 364, height = 3 units = 72px => y = 68) -->
+          <line x1="364" y1="140" x2="364" y2="71" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="364,68 360,76 368,76" fill="#0f172a"/>
+          <text x="370" y="72" font-size="12" fill="#0f172a" font-weight="800">A</text>
+          <text x="370" y="136" font-size="12" fill="#0f172a" font-weight="800">B</text>
+
+          <!-- Ray 1: From tip of O (76, 164) straight through optical centre (148, 140) to A (364, 68) -->
+          <line x1="76" y1="164" x2="364" y2="68" stroke="#dc2626" stroke-width="1.8" marker-end="url(#rayArrow)"/>
+
+          <!-- Ray 2: From tip of O (76, 164) parallel to principal axis to lens (148, 164), then through F' (202, 140) to A (364, 68) -->
+          <line x1="76" y1="164" x2="148" y2="164" stroke="#dc2626" stroke-width="1.8"/>
+          <line x1="148" y1="164" x2="364" y2="68" stroke="#dc2626" stroke-width="1.8" marker-end="url(#rayArrow)"/>
+
+          <!-- Dimension Arrow for 60 cm -->
+          <line x1="148" y1="256" x2="364" y2="256" stroke="#475569" stroke-width="1.5"/>
+          <line x1="148" y1="251" x2="148" y2="261" stroke="#475569" stroke-width="1.5"/>
+          <line x1="364" y1="251" x2="364" y2="261" stroke="#475569" stroke-width="1.5"/>
+          <text x="235" y="268" font-size="11" fill="#334155" font-weight="700">v = 60 cm</text>
+        </svg>
+      `,
+
+      q5: `
+        <svg viewBox="0 0 460 265" class="w-full h-auto max-h-72 mx-auto select-none" role="img" aria-label="Rotating coil in uniform magnetic field and magnetic flux graph">
+          <defs>
+            <marker id="magArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="265" rx="12" fill="#f8fafc"/>
+
+          <!-- Left: End View of Coil in Magnetic Field -->
+          <text x="48" y="24" font-size="12" fill="#0f172a" font-weight="700">End View (Rotation θ)</text>
+          <!-- S Pole -->
+          <rect x="20" y="85" width="42" height="80" rx="4" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+          <text x="34" y="131" font-size="16" fill="#1e3a8a" font-weight="800">S</text>
+          <!-- N Pole -->
+          <rect x="178" y="85" width="42" height="80" rx="4" fill="#fee2e2" stroke="#991b1b" stroke-width="2"/>
+          <text x="192" y="131" font-size="16" fill="#7f1d1d" font-weight="800">N</text>
+
+          <!-- Magnetic Field Lines N -> S -->
+          <line x1="175" y1="125" x2="66" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#magArrow)"/>
+          <text x="92" y="75" font-size="11" fill="#2563eb" font-weight="700">magnetic field B</text>
+
+          <!-- Rotating Coil tilted at angle theta -->
+          <line x1="88" y1="158" x2="152" y2="92" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="120" cy="125" r="3.5" fill="#dc2626"/>
+          <!-- Angle Arc -->
+          <path d="M 142 125 A 22 22 0 0 0 135 109" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="145" y="118" font-size="12" fill="#dc2626" font-weight="800">θ</text>
+          <text x="64" y="182" font-size="10" fill="#475569" font-weight="600">N = 100 turns, A = 9.00×10⁻⁴ m²</text>
+
+          <!-- Divider -->
+          <line x1="236" y1="18" x2="236" y2="245" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+          <!-- Right: Flux vs Angle Sinusoidal Graph -->
+          <text x="275" y="24" font-size="12" fill="#0f172a" font-weight="700">Magnetic Flux Φ vs θ</text>
+          <!-- Grid -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="265" y1="65" x2="435" y2="65"/>
+            <line x1="265" y1="100" x2="435" y2="100"/>
+            <line x1="265" y1="170" x2="435" y2="170"/>
+            <line x1="265" y1="205" x2="435" y2="205"/>
+            <line x1="305" y1="50" x2="305" y2="220"/>
+            <line x1="345" y1="50" x2="345" y2="220"/>
+            <line x1="385" y1="50" x2="385" y2="220"/>
+            <line x1="425" y1="50" x2="425" y2="220"/>
+          </g>
+          <!-- Axes -->
+          <line x1="265" y1="222" x2="265" y2="48" stroke="#1e293b" stroke-width="2"/>
+          <line x1="260" y1="135" x2="442" y2="135" stroke="#1e293b" stroke-width="2"/>
+          <text x="248" y="54" font-size="12" fill="#0f172a" font-weight="700">Φ</text>
+          <text x="442" y="139" font-size="12" fill="#0f172a" font-weight="700">θ</text>
+          <text x="252" y="139" font-size="10" fill="#334155">0</text>
+          <text x="297" y="149" font-size="10" fill="#dc2626" font-weight="700">90°</text>
+          <text x="335" y="149" font-size="10" fill="#334155">180°</text>
+          <text x="375" y="149" font-size="10" fill="#334155">270°</text>
+          <text x="415" y="149" font-size="10" fill="#334155">360°</text>
+          <text x="242" y="68" font-size="9" fill="#2563eb" font-weight="700">Φ<tspan dy="2" font-size="7">max</tspan></text>
+
+          <!-- Sine Curve: starts at (265, 135), peak at (305, 65), zero at (345, 135), trough at (385, 205), zero at (425, 135) -->
+          <path d="M 265 135 C 280 65, 292 65, 305 65 C 318 65, 330 135, 345 135 C 360 135, 372 205, 385 205 C 398 205, 410 135, 425 135" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+          <circle cx="305" cy="65" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      q6: `
+        <svg viewBox="0 0 460 275" class="w-full h-auto max-h-72 mx-auto select-none" role="img" aria-label="Deflection of Carbon-12 and Carbon-14 ions in a uniform magnetic field">
+          <defs>
+            <marker id="ionArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+            <marker id="c14Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="275" rx="12" fill="#f8fafc"/>
+
+          <!-- Uniform Magnetic Field Box (pointing out of page) -->
+          <rect x="220" y="25" width="145" height="225" rx="6" fill="#eff6ff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="372" y="128" font-size="11" fill="#1e293b" font-weight="700">uniform B-field</text>
+          <text x="372" y="143" font-size="10" fill="#475569">(out of page ⊙)</text>
+
+          <!-- Grid of Dots (B-field out of page) -->
+          <g fill="#64748b">
+            <circle cx="242" cy="45" r="2.5"/><circle cx="272" cy="45" r="2.5"/><circle cx="302" cy="45" r="2.5"/><circle cx="332" cy="45" r="2.5"/>
+            <circle cx="242" cy="78" r="2.5"/><circle cx="272" cy="78" r="2.5"/><circle cx="302" cy="78" r="2.5"/><circle cx="332" cy="78" r="2.5"/>
+            <circle cx="242" cy="111" r="2.5"/><circle cx="272" cy="111" r="2.5"/><circle cx="302" cy="111" r="2.5"/><circle cx="332" cy="111" r="2.5"/>
+            <circle cx="242" cy="144" r="2.5"/><circle cx="272" cy="144" r="2.5"/><circle cx="302" cy="144" r="2.5"/><circle cx="332" cy="144" r="2.5"/>
+            <circle cx="242" cy="177" r="2.5"/><circle cx="272" cy="177" r="2.5"/><circle cx="302" cy="177" r="2.5"/><circle cx="332" cy="177" r="2.5"/>
+            <circle cx="242" cy="210" r="2.5"/><circle cx="272" cy="210" r="2.5"/><circle cx="302" cy="210" r="2.5"/><circle cx="332" cy="210" r="2.5"/>
+            <circle cx="242" cy="238" r="2.5"/><circle cx="272" cy="238" r="2.5"/><circle cx="302" cy="238" r="2.5"/><circle cx="332" cy="238" r="2.5"/>
+          </g>
+
+          <!-- Incoming Ion Beam -->
+          <line x1="35" y1="55" x2="235" y2="55" stroke="#0f172a" stroke-width="3.5" marker-end="url(#ionArrow)"/>
+          <text x="42" y="34" font-size="11" fill="#0f172a" font-weight="700">¹²C⁺¹ and ¹⁴C⁺¹ ions</text>
+          <text x="42" y="47" font-size="10" fill="#475569">travelling with same speed v</text>
+
+          <!-- Semicircular Path of 12C+1 (radius = 65px, centre at (238, 120), exits at (238, 185)) -->
+          <path d="M 238 55 A 65 65 0 0 1 238 185 L 185 185" fill="none" stroke="#2563eb" stroke-width="2.8" marker-end="url(#ionArrow)"/>
+          <text x="372" y="72" font-size="11" fill="#2563eb" font-weight="700">path of ¹²C⁺¹ ions</text>
+          <line x1="296" y1="90" x2="368" y2="70" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+          <!-- Larger Semicircular Path of 14C+1 (radius = 82px, centre at (238, 137), exits at (238, 219)) -->
+          <path d="M 238 55 A 82 82 0 0 1 238 219 L 185 219" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="6,3" marker-end="url(#c14Arrow)"/>
+          <text x="372" y="218" font-size="11" fill="#dc2626" font-weight="700">path of ¹⁴C⁺¹ ions</text>
+          <line x1="296" y1="196" x2="368" y2="215" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+          <!-- Movable Detector -->
+          <rect x="128" y="172" width="48" height="36" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <text x="72" y="194" font-size="11" fill="#0f172a" font-weight="700">detector</text>
+          <!-- Up/Down arrows on detector -->
+          <line x1="152" y1="168" x2="152" y2="154" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="152,150 148,157 156,157" fill="#0f172a"/>
+          <line x1="152" y1="212" x2="152" y2="226" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="152,230 148,223 156,223" fill="#0f172a"/>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 2. CURRICULUM QUESTION DATASET (2025 HKDSE Physics Paper 1B)
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      {
+        id: "q1",
+        code: "2025 HKDSE PHY Paper 1B • Q2",
+        topic: "Force and Motion • Projectile Motion",
+        marks: 6,
+        svgKey: "q1",
+        statement: `A trolley is moving on a horizontal surface with a constant velocity of $2\\text{ m s}^{-1}$. At time $t = 0\\text{ s}$, a small bead of mass $0.01\\text{ kg}$ is projected upwards with a vertical speed of $5\\text{ m s}^{-1}$ from a device $P$ mounted on the trolley as shown. Neglect air resistance ($g = 9.81\\text{ m s}^{-2}$).`,
+        steps: [
+          {
+            stepId: "q1_s1",
+            label: "Step 1 — Time of flight back to level of projection",
+            prompt: `Using $s_y = u_y t + \\frac{1}{2}a_y t^2$ vertically with $s_y = 0$, $u_y = 5\\text{ m s}^{-1}$, and $a_y = -9.81\\text{ m s}^{-2}$:<br>
+                     $0 = 5t + \\frac{1}{2}(-9.81)t^2 \\implies t =$ `,
+            type: "input",
+            placeholder: "e.g. 1.02 s",
+            accepted: ["1.02", "1.02s", "1.02 s", "1.019", "1.019s", "1.019 s", "1.00", "1.0"],
+            unitHint: "s",
+            hint: "Factor out t: t(5 − 4.905t) = 0. Since t > 0, t = 5 / 4.905 ≈ 1.02 s."
+          },
+          {
+            stepId: "q1_s2",
+            label: "Step 2 — Kinetic energy at maximum height",
+            prompt: `At maximum height, the vertical velocity $v_y = 0$, while horizontal velocity $v_x =$ 
+                     <input data-step="q1_s2a" class="blank-input inline-block w-24 px-2 py-1 mx-1 text-center font-semibold border-2 border-slate-300 rounded-lg bg-white" placeholder="e.g. 2" /> $\\text{m s}^{-1}$.<br>
+                     Hence, $E_k = \\frac{1}{2}mv_x^2 = \\frac{1}{2}(0.01)(2)^2 =$ `,
+            type: "dual-input",
+            subInputs: [
+              { id: "q1_s2a", accepted: ["2", "2.0", "2m/s", "2 m/s", "2ms^-1"] },
+              { id: "q1_s2b", accepted: ["0.02", "0.02j", "0.02 j", "0.020", "0.020j", "0.020 j"], placeholder: "e.g. 0.02 J", unitHint: "J" }
+            ],
+            hint: "There is no horizontal acceleration (air resistance is neglected), so v_x remains 2 m s⁻¹ at the highest point."
+          },
+          {
+            stepId: "q1_s3",
+            label: "Step 3 — Conceptual explanation for landing back on P",
+            prompt: `When the bead falls back to the level of projection, it lands directly back onto device $P$ because `,
+            type: "reason",
+            correctIndex: 0,
+            options: [
+              "the bead and trolley have the same horizontal velocity (2 m s⁻¹) and travel the same horizontal distance",
+              "the upward projection force pulls the bead forward along with the trolley",
+              "gravity acts vertically downwards and increases the horizontal inertia of the bead",
+              "the bead has zero kinetic energy at maximum height and drops straight onto P"
+            ],
+            hint: "Compare the horizontal component of velocity of the bead with the constant velocity of the trolley."
+          }
+        ],
+        fullExplanation: `
+          <p><strong>(a)</strong> Taking upward as positive: $s_y = u_y t + \\frac{1}{2}a_y t^2 \\Rightarrow 0 = 5t + \\frac{1}{2}(-9.81)t^2 \\Rightarrow t = \\frac{10}{9.81} \\approx 1.02\\text{ s}$.</p>
+          <p><strong>(b)</strong> At maximum height, $v_y = 0$ and $v_x = 2\\text{ m s}^{-1}$. Thus $E_k = \\frac{1}{2}mv_x^2 = \\frac{1}{2}(0.01)(2)^2 = 0.02\\text{ J}$.</p>
+          <p><strong>(c)</strong> Since there is no horizontal net force acting on the bead, both the bead and the trolley maintain the same horizontal velocity of $2\\text{ m s}^{-1}$ and thus travel the exact same horizontal distance during time $t$.</p>
+        `,
+        worksheetText: `A trolley moves on a horizontal surface at a constant velocity of 2 m s⁻¹. At t = 0 s, a bead of mass 0.01 kg is projected vertically upwards at 5 m s⁻¹ from device P on the trolley. (a) Find the time taken t for the bead to return to the level of projection. (b) Find the kinetic energy of the bead at maximum height. (c) Explain why the bead lands back on device P.`,
+        worksheetAnswers: `(a) t = 1.02 s   |   (b) E_k = 0.02 J   |   (c) Both bead and trolley have the same horizontal velocity (2 m s⁻¹) and travel the same horizontal distance.`
+      },
+
+      {
+        id: "q2",
+        code: "2025 HKDSE PHY Paper 1B • Q3",
+        topic: "Force and Motion • Kinematics & Newton's Second Law",
+        marks: 6,
+        svgKey: "q2",
+        statement: `An object $K$ of mass $0.4\\text{ kg}$ moving on a horizontal surface is acted upon by a horizontal constant net force such that it passes point $O$ at $t = 0\\text{ s}$. Its velocity-time graph is shown (taking to the right as positive).`,
+        steps: [
+          {
+            stepId: "q2_s1",
+            label: "Step 1 — Describing motion from t = 0 s to t = 4 s",
+            prompt: `From $t = 0\\text{ s}$ to $t = 4\\text{ s}$, the object moves to the `,
+            type: "reason",
+            correctIndex: 1,
+            options: [
+              "right with constant acceleration and stops at t = 4 s",
+              "left with constant deceleration and momentarily stops at t = 4 s",
+              "left with increasing deceleration until t = 4 s",
+              "right with constant deceleration and reverses direction at t = 4 s"
+            ],
+            hint: "Velocity is negative (moving left) from t = 0 to 4 s, and its magnitude decreases linearly from 10 m s⁻¹ to 0."
+          },
+          {
+            stepId: "q2_s2",
+            label: "Step 2 — Position of object at t = 10 s",
+            prompt: `Displacement $s =$ net area under the $v$-$t$ graph $= \\frac{1}{2}(-10)(4) + \\frac{1}{2}(15)(6) =$ `,
+            type: "input",
+            placeholder: "e.g. 25 m",
+            accepted: ["25", "25m", "25 m", "+25", "+25m", "+25 m", "25.0", "25.0m", "25.0 m"],
+            unitHint: "m (to the right of O)",
+            hint: "Area from 0 to 4 s is −20 m (left). Area from 4 to 10 s is +45 m (right). Net displacement = −20 + 45 = +25 m."
+          },
+          {
+            stepId: "q2_s3",
+            label: "Step 3 — Magnitude of net force at t = 4 s",
+            prompt: `Slope of $v$-$t$ graph gives constant acceleration $a = \\frac{15 - (-10)}{10 - 0} = 2.5\\text{ m s}^{-2}$.<br>
+                     By $F = ma = (0.4)(2.5) =$ `,
+            type: "input",
+            placeholder: "e.g. 1 N",
+            accepted: ["1", "1n", "1 n", "1.0", "1.0n", "1.0 n", "1.00"],
+            unitHint: "N",
+            hint: "Even when instantaneous velocity is zero at t = 4 s, the acceleration is constant at 2.5 m s⁻², so F = 0.4 × 2.5 = 1 N."
+          }
+        ],
+        fullExplanation: `
+          <p><strong>(a)</strong> Between $t = 0\\text{ s}$ and $t = 4\\text{ s}$, $v < 0$ and the slope is constant and positive, meaning the object moves to the left with constant deceleration and momentarily stops at $t = 4\\text{ s}$.</p>
+          <p><strong>(b)</strong> $s = \\frac{1}{2}(-10)(4) + \\frac{1}{2}(15)(10 - 4) = -20 + 45 = +25\\text{ m}$, so it is $25\\text{ m}$ to the right of $O$.</p>
+          <p><strong>(c)</strong> $a = \\frac{15 - (-10)}{10 - 0} = 2.5\\text{ m s}^{-2} \\Rightarrow F = ma = 0.4 \\times 2.5 = 1\\text{ N}$ (towards the right).</p>
+        `,
+        worksheetText: `An object K (mass 0.4 kg) passes point O at t = 0 s under a constant horizontal net force. Refer to the v-t graph: (a) Briefly describe the motion of K from t = 0 s to t = 4 s. (b) Find the position of K at t = 10 s. (c) Find the magnitude of the net force acting on K at t = 4 s.`,
+        worksheetAnswers: `(a) Moves to the left with constant deceleration and momentarily stops at t = 4 s.   |   (b) 25 m to the right of O.   |   (c) 1 N (towards right).`
+      },
+
+      {
+        id: "q3",
+        code: "2025 HKDSE PHY Paper 1B • Q4",
+        topic: "Force and Motion • Uniform Circular Motion",
+        marks: 4,
+        svgKey: "q3",
+        statement: `A large clock facing upwards is placed horizontally on a table. A small piece of plasticine $Q$ rests on the steadily rotating second hand of the clock.`,
+        steps: [
+          {
+            stepId: "q3_s1",
+            label: "Step 1 — Angular speed of the second hand",
+            prompt: `Since the period of revolution is $T = 60\\text{ s}$, $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{60} =$ `,
+            type: "input",
+            placeholder: "e.g. 0.105 or π/30",
+            accepted: ["0.105", "0.105rad/s", "0.105 rad/s", "0.1047", "π/30", "pi/30", "π/30 rad/s"],
+            unitHint: "rad s⁻¹",
+            hint: "Use the symbol toolbar to enter π/30 or calculate 2π / 60 ≈ 0.105 rad s⁻¹."
+          },
+          {
+            stepId: "q3_s2",
+            label: "Step 2 — Horizontal force providing centripetal acceleration",
+            prompt: `In the side-view free-body diagram of $Q$, the horizontal force directed towards the centre of the clock is `,
+            type: "reason",
+            correctIndex: 2,
+            options: [
+              "centripetal force (a separate fundamental force)",
+              "centrifugal reaction force",
+              "friction (or adhesive force) exerted by the second hand",
+              "horizontal component of normal reaction"
+            ],
+            hint: "Never label 'centripetal force' as a separate force on a free-body diagram! Identify the physical contact force acting horizontally."
+          },
+          {
+            stepId: "q3_s3",
+            label: "Step 3 — Placing Q nearer to the centre of the clock",
+            prompt: `By $F_c = m\\omega^2 r$, since mass $m$ and angular speed $\\omega$ remain constant, placing $Q$ at a smaller radius $r$ causes the required centripetal force to `,
+            type: "reason",
+            correctIndex: 0,
+            options: [
+              "become smaller (student's claim is correct)",
+              "become larger because F_c = mv²/r is inversely proportional to r",
+              "remain unchanged because the period T = 60 s is unchanged",
+              "drop to zero because linear speed v decreases"
+            ],
+            hint: "Both Q and the second hand share the same angular speed ω = 2π/60 rad s⁻¹, so F_c = mω²r ∝ r."
+          }
+        ],
+        fullExplanation: `
+          <p><strong>(a)</strong> $\\omega = \\frac{2\\pi}{60} = \\frac{\\pi}{30} \\approx 0.105\\text{ rad s}^{-1}$.</p>
+          <p><strong>(b)</strong> Static <strong>friction</strong> (or adhesive force) acts horizontally towards the centre of the clock to provide the required centripetal force.</p>
+          <p><strong>(c)</strong> Since $F_c = m\\omega^2 r$ and both $m$ and $\\omega$ are constant, a smaller distance $r$ from the clock's centre requires a smaller centripetal force $F_c$. Thus, the student's claim is correct.</p>
+        `,
+        worksheetText: `A small piece of plasticine Q rests on the steadily rotating second hand of a horizontal clock. (a) Find the angular speed ω (in rad s⁻¹) of the second hand. (b) Name the horizontal force acting on Q towards the centre of the clock. (c) Explain whether the required centripetal force becomes smaller if Q is placed nearer to the centre of the clock.`,
+        worksheetAnswers: `(a) ω = π/30 ≈ 0.105 rad s⁻¹   |   (b) Friction (or adhesive force)   |   (c) Correct; F_c = mω²r, since m and ω are constant, smaller r gives smaller F_c.`
+      },
+
+      {
+        id: "q4",
+        code: "2025 HKDSE PHY Paper 1B • Q6",
+        topic: "Wave Motion • Lenses & Ray Diagrams",
+        marks: 8,
+        svgKey: "q4",
+        statement: `A student builds a smartphone projector using a paper box and a lens $L$. A sharp magnified image $AB$ (magnification $m = 3$) is formed on a wall $60\\text{ cm}$ away from lens $L$.`,
+        steps: [
+          {
+            stepId: "q4_s1",
+            label: "Step 1 — Identifying the type of lens",
+            prompt: `Lens $L$ must be a convex lens because `,
+            type: "reason",
+            correctIndex: 1,
+            options: [
+              "only a convex lens can produce an erect virtual image on a screen",
+              "only a convex lens can form a real image captured on a wall/screen",
+              "concave lenses always invert real images with magnification greater than 1",
+              "light rays diverge after passing through lens L to focus on the wall"
+            ],
+            hint: "A real image is projected onto the wall on the opposite side of the lens."
+          },
+          {
+            stepId: "q4_s2",
+            label: "Step 2 — Object distance u and focal length f",
+            prompt: `Given $v = 60\\text{ cm}$ and $m = \\frac{v}{u} = 3$, the object distance $u =$ 
+                     <input data-step="q4_s2a" class="blank-input inline-block w-24 px-2 py-1 mx-1 text-center font-semibold border-2 border-slate-300 rounded-lg bg-white" placeholder="e.g. 20" /> $\\text{cm}$.<br>
+                     Using $\\frac{1}{f} = \\frac{1}{u} + \\frac{1}{v} = \\frac{1}{20} + \\frac{1}{60}$, the focal length $f =$ `,
+            type: "dual-input",
+            subInputs: [
+              { id: "q4_s2a", accepted: ["20", "20cm", "20 cm", "20.0", "0.2", "0.2m"] },
+              { id: "q4_s2b", accepted: ["15", "15cm", "15 cm", "15.0", "15.0cm", "0.15", "0.15m"], placeholder: "e.g. 15 cm", unitHint: "cm" }
+            ],
+            hint: "1/f = 1/20 + 1/60 = 4/60 = 1/15, so f = 15 cm."
+          },
+          {
+            stepId: "q4_s3",
+            label: "Step 3 — Adjusting smartphone when wall distance increases",
+            prompt: `If the distance between lens $L$ and the wall ($v$) is slightly increased, to restore a sharp image on the wall, the smartphone must be moved `,
+            type: "reason",
+            correctIndex: 0,
+            options: [
+              "closer to lens L (decreasing object distance u)",
+              "further away from lens L (increasing object distance u)",
+              "to the focal plane of lens L (u = f)",
+              "upwards perpendicular to the principal axis"
+            ],
+            hint: "From 1/u + 1/v = 1/f (with f constant), when image distance v increases, 1/v decreases so 1/u must increase (u decreases)."
+          }
+        ],
+        fullExplanation: `
+          <p><strong>(a)</strong> A <strong>convex lens</strong> is used because only a convex lens can form a real image (which can be captured on a wall/screen).</p>
+          <p><strong>(b)</strong> Since $m = \\frac{v}{u} = 3$ and $v = 60\\text{ cm}$, $u = 20\\text{ cm}$ (2 grid units to the left of $L$, inverted arrow of height 1 grid unit). By $\\frac{1}{f} = \\frac{1}{20} + \\frac{1}{60} = \\frac{4}{60}$, $f = 15\\text{ cm}$.</p>
+          <p><strong>(c)</strong> When $v$ increases, $u$ must decrease; hence move the smartphone <strong>closer to lens $L$</strong>. <strong>(d)</strong> Paint the inside of the box matte black to minimise unwanted reflections.</p>
+        `,
+        worksheetText: `A smartphone projector uses lens L to form a sharp image AB (magnification = 3) on a wall 60 cm from L. (a) What kind of lens is L? Explain briefly. (b) Find the object distance u and the focal length f of lens L. (c) If the separation between L and the wall is slightly increased, how should the smartphone be adjusted to restore a sharp image?`,
+        worksheetAnswers: `(a) Convex lens, because only a convex lens can form a real image.   |   (b) u = 20 cm, f = 15 cm.   |   (c) Move the smartphone closer to lens L.`
+      },
+
+      {
+        id: "q5",
+        code: "2025 HKDSE PHY Paper 1B • Q8",
+        topic: "Electricity and Magnetism • Electromagnetic Induction",
+        marks: 6,
+        svgKey: "q5",
+        statement: `A rectangular coil of $N = 100$ turns, each of area $A = 9.00 \\times 10^{-4}\\text{ m}^2$, is placed in a uniform magnetic field of strength $B$. The maximum magnetic flux through each turn is $\\Phi_{\\max} = 2.70 \\times 10^{-4}\\text{ Wb}$.`,
+        steps: [
+          {
+            stepId: "q5_s1",
+            label: "Step 1 — Determining the magnetic field strength B",
+            prompt: `At $\\theta = 90^\\circ$ (plane of coil perpendicular to $\\vec{B}$), $\\Phi_{\\max} = BA$.<br>
+                     $B = \\frac{2.70 \\times 10^{-4}}{9.00 \\times 10^{-4}} =$ `,
+            type: "input",
+            placeholder: "e.g. 0.300 T",
+            accepted: ["0.3", "0.30", "0.300", "0.3t", "0.3 t", "0.300t", "0.300 t"],
+            unitHint: "T",
+            hint: "Divide maximum flux Φ_max = 2.70 × 10⁻⁴ Wb by area A = 9.00 × 10⁻⁴ m²."
+          },
+          {
+            stepId: "q5_s2",
+            label: "Step 2 — Average induced e.m.f. from θ = 0° to 90°",
+            prompt: `When rotated from $\\theta = 0^\\circ$ ($\\Phi = 0$) to $\\theta = 90^\\circ$ ($\\Phi = 2.70 \\times 10^{-4}\\text{ Wb}$) in $\\Delta t = 0.01\\text{ s}$:<br>
+                     $|\\varepsilon| = N\\frac{\\Delta \\Phi}{\\Delta t} = 100 \\times \\frac{2.70 \\times 10^{-4} - 0}{0.01} =$ `,
+            type: "input",
+            placeholder: "e.g. 2.70 V",
+            accepted: ["2.7", "2.70", "2.7v", "2.7 v", "2.70v", "2.70 v", "-2.7", "-2.70", "-2.70v", "-2.70 v"],
+            unitHint: "V",
+            hint: "Apply Faraday's law: ε = N (ΔΦ / Δt) with N = 100, ΔΦ = 2.70 × 10⁻⁴ Wb, and Δt = 0.01 s."
+          }
+        ],
+        fullExplanation: `
+          <p><strong>(a)</strong> Since the plane of the coil is initially parallel to $\\vec{B}$ at $\\theta = 0^\\circ$, $\\Phi = BA\\sin\\theta$, giving a sinusoidal curve starting from $0$ at $0^\\circ$, peaking at $90^\\circ$, $0$ at $180^\\circ$, negative peak at $270^\\circ$, and $0$ at $360^\\circ$.</p>
+          <p><strong>(b)(i)</strong> $\\Phi_{\\max} = BA \\Rightarrow B = \\frac{2.70 \\times 10^{-4}}{9.00 \\times 10^{-4}} = 0.300\\text{ T}$.</p>
+          <p><strong>(b)(ii)</strong> $\\varepsilon = N\\frac{\\Delta\\Phi}{\\Delta t} = 100 \\times \\frac{2.70 \\times 10^{-4}}{0.01} = 2.70\\text{ V}$.</p>
+        `,
+        worksheetText: `A rectangular coil (N = 100 turns, area A = 9.00 × 10⁻⁴ m² per turn) rotates steadily in a uniform magnetic field B. The maximum magnetic flux through each turn is 2.70 × 10⁻⁴ Wb. (a) Determine B (in T). (b) Calculate the average induced e.m.f. ε when the coil rotates from θ = 0° to 90° in 0.01 s.`,
+        worksheetAnswers: `(a) B = 0.300 T   |   (b) ε = 2.70 V`
+      },
+
+      {
+        id: "q6",
+        code: "2025 HKDSE PHY Paper 1B • Q12",
+        topic: "Radioactivity and Nuclear Energy • Decay & Mass Spectrometry",
+        marks: 9,
+        svgKey: "q6",
+        statement: `Carbon-14 ($^{14}_{6}\\text{C}$) decays into stable nitrogen-14 ($^{14}_{7}\\text{N}$) with a half-life $t_{1/2} = 5730\\text{ years}$. In accelerator mass spectrometry, $^{12}\\text{C}^{+1}$ and $^{14}\\text{C}^{+1}$ ions entering a uniform magnetic field at the same speed $v$ follow circular arcs.`,
+        steps: [
+          {
+            stepId: "q6_s1",
+            label: "Step 1 — Decay constant k of Carbon-14",
+            prompt: `Using $k = \\frac{\\ln 2}{t_{1/2}} = \\frac{\\ln 2}{5730} =$ `,
+            type: "input",
+            placeholder: "e.g. 1.21e-4 yr⁻¹",
+            accepted: ["1.21e-4", "1.21×10^-4", "1.21*10^-4", "0.000121", "1.21e-4 yr^-1", "1.2097e-4"],
+            unitHint: "yr⁻¹ (accepts 1.21e-4 or 0.000121)",
+            hint: "ln(2) ≈ 0.69315. Divide 0.69315 by 5730 years to get 1.21 × 10⁻⁴ yr⁻¹."
+          },
+          {
+            stepId: "q6_s2",
+            label: "Step 2 — Age of the ancient wood sample",
+            prompt: `Given count rate $C = 6.0\\text{ min}^{-1}$ and fresh wood $C_0 = 13.6\\text{ min}^{-1}$:<br>
+                     $6.0 = 13.6 e^{-kt} \\implies t =$ `,
+            type: "input",
+            placeholder: "e.g. 6760 or 6800",
+            accepted: ["6760", "6765", "6764.7", "6800", "6760 years", "6800 years", "6770", "6780"],
+            unitHint: "years",
+            hint: "t = −ln(6.0 / 13.6) / (1.2097 × 10⁻⁴) ≈ 6765 years (or 6800 years to 2 sig. fig.)."
+          },
+          {
+            stepId: "q6_s3",
+            label: "Step 3 — Why ion speed remains unchanged in the magnetic field",
+            prompt: `As shown in the diagram, $^{14}\\text{C}^{+1}$ has a larger radius ($r = \\frac{mv}{Bq}$), and the speed of both ions remains unchanged because `,
+            type: "reason",
+            correctIndex: 3,
+            options: [
+              "the magnetic force balances the gravitational force on the ions",
+              "the magnetic field is uniform so the net force on each ion is zero",
+              "the ions have the same charge +e and experience no magnetic deflection",
+              "the magnetic force is always perpendicular to the ion's velocity, so no work is done"
+            ],
+            hint: "Recall F_B = Bqv sin 90° acts centripetally perpendicular to the direction of motion."
+          }
+        ],
+        fullExplanation: `
+          <p><strong>(a)(i)</strong> $^{14}_{6}\\text{C} \\rightarrow {}^{14}_{7}\\text{N} + {}^{0}_{-1}\\text{e}$ (or $\\beta^-$). &nbsp; <strong>(a)(ii)</strong> $k = \\frac{\\ln 2}{5730} \\approx 1.21 \\times 10^{-4}\\text{ yr}^{-1}$.</p>
+          <p><strong>(a)(iii)</strong> $6.0 = 13.6 e^{-(1.21 \\times 10^{-4})t} \\Rightarrow t = \\frac{\\ln(13.6/6.0)}{1.2097 \\times 10^{-4}} \\approx 6765\\text{ years}$ (accept $6760\\text{–}6820\\text{ years}$).</p>
+          <p><strong>(b)</strong> Since $r = \\frac{mv}{Bq}$ and $^{14}\\text{C}^{+1}$ has a larger mass $m$, it follows a circular path of larger radius. The magnetic force is always perpendicular to the velocity of the ions, so no work is done on the ions and their kinetic energy (and speed) remains unchanged.</p>
+        `,
+        worksheetText: `Carbon-14 decays into nitrogen-14 with a half-life of 5730 years. (a) Find the decay constant k (in yr⁻¹) and estimate the age of an ancient wood sample whose count rate is 6.0 min⁻¹ (fresh wood = 13.6 min⁻¹). (b) Explain why the speed of ¹²C⁺¹ and ¹⁴C⁺¹ ions remains unchanged after passing through the uniform magnetic field.`,
+        worksheetAnswers: `(a) k = 1.21 × 10⁻⁴ yr⁻¹; Age t ≈ 6760–6800 years   |   (b) The magnetic force is always perpendicular to the velocity of the ions, so no work is done.`
+      }
+    ];
+
+    // =========================================================================
+    // 3. SYMBOL KEYPAD DATA & CURSOR INSERTION LOGIC
+    // =========================================================================
+    const QUICK_TOOLBAR_SYMBOLS = [
+      '∠', '°', '△', '≅', '∼', '≡', '≠', '≈', '≤', '≥',
+      '±', '√', 'π', '∴', '∵', '²', '³', '⁻', 'ⁿ'
+    ];
+
+    const KEYPAD_CATEGORIES = {
+      geo: ['∠', '°', '△', '≅', '∼', '⊥', '∥', '⊙', '⌒', '▱', '□', '→'],
+      alg: ['≡', '≠', '≈', '≤', '≥', '±', '√', 'π', '×', '÷', '∝', '∞'],
+      log: ['∴', '∵', '⇒', '⇔', '∈', '∉', '⊂', '∪', '∩', '∅', '∀', '∃'],
+      sup: ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹', '⁺', '⁻', 'ⁿ', '₀', '₁', '₂', '₃', '₄']
+    };
+
+    let activeInputEl = null;
+    let currentKeypadTab = 'geo';
+
+    // Track focused input so toolbar/keypad always knows where to insert
+    document.addEventListener('focusin', (e) => {
+      if (e.target && e.target.classList.contains('blank-input')) {
+        activeInputEl = e.target;
+      }
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function insertSymbolIntoInput(symbol, targetInput = null) {
+      const el = targetInput || activeInputEl;
+      if (!el) {
+        // Clipboard fallback when no input is focused
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = symbol;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          showToast(`Copied "${symbol}" to clipboard! Click any input box first to insert directly.`);
+        } catch (err) {
+          showToast(`Click an input box first to insert "${symbol}".`);
+        }
+        return;
+      }
+
+      const start = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+      const end = typeof el.selectionEnd === 'number' ? el.selectionEnd : el.value.length;
+      const before = el.value.substring(0, start);
+      const after = el.value.substring(end);
+
+      el.value = before + symbol + after;
+      el.focus();
+      const newPos = start + symbol.length;
+      el.setSelectionRange(newPos, newPos);
+      saveStateToLocalStorage();
+    }
+
+    function insertTemplatePower(targetInput = null) {
+      const el = targetInput || activeInputEl;
+      if (!el) {
+        insertSymbolIntoInput('^', null);
+        return;
+      }
+      const start = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+      const end = typeof el.selectionEnd === 'number' ? el.selectionEnd : el.value.length;
+      const selected = el.value.substring(start, end);
+      const template = selected ? `${selected}^` : `×10^`;
+      const before = el.value.substring(0, start);
+      const after = el.value.substring(end);
+
+      el.value = before + template + after;
+      el.focus();
+      const newPos = start + template.length;
+      el.setSelectionRange(newPos, newPos);
+      saveStateToLocalStorage();
+    }
+
+    function toggleFloatingKeypad() {
+      const kp = document.getElementById('floating-keypad');
+      kp.classList.toggle('hidden');
+      if (!kp.classList.contains('hidden')) {
+        renderKeypadGrid();
+      }
+    }
+
+    function switchKeypadTab(tabKey) {
+      currentKeypadTab = tabKey;
+      ['geo', 'alg', 'log', 'sup'].forEach((k) => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (k === tabKey) {
+          btn.className = 'py-2 px-1 text-center bg-white text-indigo-700 border-b-2 border-indigo-600 font-bold';
+        } else {
+          btn.className = 'py-2 px-1 text-center text-slate-600 hover:text-slate-900 font-semibold';
+        }
+      });
+      renderKeypadGrid();
+    }
+
+    function renderKeypadGrid() {
+      const grid = document.getElementById('keypad-grid');
+      const symbols = KEYPAD_CATEGORIES[currentKeypadTab] || [];
+      grid.innerHTML = symbols
+        .map(
+          (sym) => `
+          <button
+            type="button"
+            onmousedown="event.preventDefault()"
+            onclick="insertSymbolIntoInput('${sym}')"
+            class="h-9 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 font-semibold text-sm flex items-center justify-center transition"
+          >${sym}</button>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 4. REASON / PRINCIPLE POPOVER LOGIC
+    // =========================================================================
+    let activeReasonStepId = null;
+    const selectedReasons = {}; // stepId -> optionIndex
+
+    function openReasonPopover(stepId, btnEl) {
+      activeReasonStepId = stepId;
+      const stepObj = findStepById(stepId);
+      if (!stepObj) return;
+
+      const popover = document.getElementById('reason-popover');
+      const listEl = document.getElementById('reason-options-list');
+
+      listEl.innerHTML = stepObj.options
+        .map((optText, idx) => {
+          const isSelected = selectedReasons[stepId] === idx;
+          return `
+            <button
+              type="button"
+              onclick="selectReasonOption('${stepId}', ${idx})"
+              class="text-left text-xs p-2.5 rounded-xl border transition leading-snug ${
+                isSelected
+                  ? 'bg-indigo-50 border-indigo-400 text-indigo-900 font-semibold'
+                  : 'bg-slate-50 hover:bg-indigo-50/60 border-slate-200 text-slate-700'
+              }"
+            >
+              <span class="inline-block font-bold text-indigo-600 mr-1">(${String.fromCharCode(65 + idx)})</span> ${optText}
+            </button>
+          `;
+        })
+        .join('');
+
+      // Position near button
+      const rect = btnEl.getBoundingClientRect();
+      popover.classList.remove('hidden');
+      const popWidth = Math.min(320, window.innerWidth * 0.92);
+      let left = rect.left;
+      if (left + popWidth > window.innerWidth - 12) {
+        left = window.innerWidth - popWidth - 12;
+      }
+      if (left < 12) left = 12;
+
+      let top = rect.bottom + 8;
+      if (top + 230 > window.innerHeight) {
+        top = Math.max(12, rect.top - 220);
+      }
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    function selectReasonOption(stepId, optionIdx) {
+      selectedReasons[stepId] = optionIdx;
+      const stepObj = findStepById(stepId);
+      const btn = document.getElementById(`reason-btn-${stepId}`);
+      if (btn && stepObj) {
+        btn.textContent = `( ${stepObj.options[optionIdx]} )`;
+        btn.classList.remove('reason-correct', 'reason-incorrect', 'text-indigo-700');
+        btn.classList.add('text-slate-900', 'font-semibold');
+      }
+      closeReasonPopover();
+      saveStateToLocalStorage();
+    }
+
+    function closeReasonPopover() {
+      document.getElementById('reason-popover').classList.add('hidden');
+      activeReasonStepId = null;
+    }
+
+    document.addEventListener('click', (e) => {
+      const popover = document.getElementById('reason-popover');
+      if (!popover.classList.contains('hidden')) {
+        if (!popover.contains(e.target) && !e.target.closest('.reason-btn')) {
+          closeReasonPopover();
+        }
+      }
+    });
+
+    function findStepById(stepId) {
+      for (const q of QUESTIONS_DATA) {
+        for (const s of q.steps) {
+          if (s.stepId === stepId) return s;
+        }
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 5. RENDERING QUESTIONS WITH SIDE-BY-SIDE INLINE SVG DIAGRAMS
+    // =========================================================================
+    function buildQuickToolbarHTML(targetInputSelector) {
+      const btns = QUICK_TOOLBAR_SYMBOLS.map(
+        (sym) => `
+          <button
+            type="button"
+            onmousedown="event.preventDefault()"
+            onclick="insertSymbolIntoInput('${sym}', document.querySelector('${targetInputSelector}'))"
+            class="px-1.5 py-0.5 text-xs font-semibold rounded bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 border border-slate-200 transition"
+            title="Insert ${sym}"
+          >${sym}</button>
+        `
+      ).join('');
+
+      return `
+        <div class="flex flex-wrap items-center gap-1 mb-2">
+          <span class="text-[11px] font-medium text-slate-400 mr-1">Symbols:</span>
+          ${btns}
+          <button
+            type="button"
+            onmousedown="event.preventDefault()"
+            onclick="insertTemplatePower(document.querySelector('${targetInputSelector}'))"
+            class="px-1.5 py-0.5 text-[11px] font-bold rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition"
+            title="Insert exponent template"
+          >aⁿ</button>
+        </div>
+      `;
+    }
+
+    function renderAllQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = QUESTIONS_DATA.map((q, qIdx) => {
+        const stepsHTML = q.steps
+          .map((step) => {
+            let interactiveBody = '';
+
+            if (step.type === 'input') {
+              const sel = `[data-step="${step.stepId}"]`;
+              interactiveBody = `
+                ${buildQuickToolbarHTML(sel)}
+                <div class="text-sm text-slate-800 leading-relaxed">
+                  ${step.prompt}
+                  <input
+                    type="text"
+                    data-step="${step.stepId}"
+                    oninput="saveStateToLocalStorage()"
+                    placeholder="${step.placeholder}"
+                    class="blank-input inline-block w-36 sm:w-40 px-2.5 py-1 mx-1 text-center font-semibold border-2 border-slate-300 rounded-lg bg-white text-slate-900"
+                  />
+                  <span class="text-xs font-medium text-slate-500">${step.unitHint || ''}</span>
+                </div>
+              `;
+            } else if (step.type === 'dual-input') {
+              const primarySub = step.subInputs[1];
+              const sel = `[data-step="${primarySub.id}"]`;
+              interactiveBody = `
+                ${buildQuickToolbarHTML(sel)}
+                <div class="text-sm text-slate-800 leading-relaxed">
+                  ${step.prompt}
+                  <input
+                    type="text"
+                    data-step="${primarySub.id}"
+                    oninput="saveStateToLocalStorage()"
+                    placeholder="${primarySub.placeholder}"
+                    class="blank-input inline-block w-32 sm:w-36 px-2.5 py-1 mx-1 text-center font-semibold border-2 border-slate-300 rounded-lg bg-white text-slate-900"
+                  />
+                  <span class="text-xs font-medium text-slate-500">${primarySub.unitHint || ''}</span>
+                </div>
+              `;
+            } else if (step.type === 'reason') {
+              interactiveBody = `
+                <div class="text-sm text-slate-800 leading-relaxed">
+                  ${step.prompt}
+                  <button
+                    type="button"
+                    id="reason-btn-${step.stepId}"
+                    onclick="openReasonPopover('${step.stepId}', this)"
+                    class="reason-btn inline-flex items-center px-3 py-1 mx-1 my-0.5 rounded-lg border-2 border-dashed border-indigo-400 bg-indigo-50/50 text-indigo-700 font-bold text-xs sm:text-sm cursor-pointer"
+                  >( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</button>
+                  <span class="text-xs text-slate-400 ml-1">← click brackets to select</span>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="p-4 rounded-xl bg-slate-50/90 border border-slate-200/90 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-indigo-700 uppercase tracking-wide">${step.label}</span>
+                  <button
+                    type="button"
+                    onclick="toggleStepHint('${step.stepId}')"
+                    class="text-xs font-semibold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-lg transition"
+                  >
+                    💡 Hint
+                  </button>
+                </div>
+                ${interactiveBody}
+                <div id="hint-${step.stepId}" class="hidden text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-1">
+                  <strong>Hint:</strong> ${step.hint}
+                </div>
+                <div id="feedback-${step.stepId}" class="hidden text-xs font-semibold mt-1"></div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <article id="card-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Card Header -->
+            <div class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500 text-white text-xs font-extrabold">Q${qIdx + 1}</span>
+                <span class="text-xs sm:text-sm font-bold tracking-wide">${q.code}</span>
+                <span class="hidden sm:inline text-slate-400">•</span>
+                <span class="text-xs text-slate-300">${q.topic}</span>
+              </div>
+              <span class="text-xs font-semibold bg-slate-800 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700">
+                ${q.marks} Marks
+              </span>
+            </div>
+
+            <!-- Responsive 2-Column Layout: Left = Question + Interactive Steps | Right = Inline SVG Diagram -->
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Left Column (7 cols on lg) -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                  ${q.statement}
+                </div>
+
+                <!-- Step-by-Step Fill-in-the-Blank Area -->
+                <div class="space-y-3">
+                  ${stepsHTML}
+                </div>
+
+                <!-- Question Action Buttons -->
+                <div class="pt-2 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onclick="checkQuestion('${q.id}')"
+                    class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+                  >
+                    Check Q${qIdx + 1}
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleFullExplanation('${q.id}')"
+                    class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition"
+                  >
+                    Show Full Solution
+                  </button>
+                </div>
+
+                <!-- Collapsible Full Marking Scheme Solution -->
+                <div id="expl-${q.id}" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                  <div class="font-bold text-emerald-800 uppercase tracking-wider text-xs mb-1">Official HKEAA Marking Scheme Solution</div>
+                  ${q.fullExplanation}
+                </div>
+              </div>
+
+              <!-- Right Column (5 cols on lg): Inline SVG Diagram Directly Next to Question -->
+              <div class="lg:col-span-5 lg:sticky lg:top-20 bg-slate-50 rounded-2xl border border-slate-200 p-3.5 flex flex-col items-center justify-center">
+                <div class="w-full flex items-center justify-between mb-2 px-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Figure ${qIdx + 1} • Schematic Diagram</span>
+                  <span class="text-[10px] text-slate-400">Not to scale</span>
+                </div>
+                <div class="w-full">
+                  ${SVG_DIAGRAMS[q.svgKey]}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. CONSOLIDATED PRINTABLE STUDENT PRACTICE WORKSHEET RENDERER
+    // =========================================================================
+    function renderPrintableWorksheet() {
+      const wsQuestionsEl = document.getElementById('worksheet-questions');
+      const wsAnswersEl = document.getElementById('worksheet-answers-grid');
+
+      wsQuestionsEl.innerHTML = QUESTIONS_DATA.map((q, idx) => `
+        <div class="worksheet-item rounded-xl border border-slate-200 p-4 sm:p-5 bg-white">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-7 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-sm text-slate-900">Question ${idx + 1}</span>
+                <span class="text-xs text-slate-500">(${q.code} • ${q.marks} marks)</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${q.worksheetText}</p>
+            </div>
+            <div class="md:col-span-5 border border-slate-200 rounded-xl p-2 bg-slate-50">
+              ${SVG_DIAGRAMS[q.svgKey]}
+            </div>
+          </div>
+          <!-- Ample Lined Student Writing Space -->
+          <div class="mt-3 pt-2 border-t border-slate-200">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Working & Answer Space:</span>
+            <div class="h-24 border-b border-dashed border-slate-300"></div>
+            <div class="h-10 border-b border-dashed border-slate-300"></div>
+          </div>
+        </div>
+      `).join('');
+
+      wsAnswersEl.innerHTML = QUESTIONS_DATA.map((q, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed">
+          <div class="font-bold text-indigo-700 mb-1">Q${idx + 1} (${q.code})</div>
+          <div>${q.worksheetAnswers}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleWorksheetAnswers() {
+      const grid = document.getElementById('worksheet-answers-grid');
+      grid.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 7. DIAGNOSTIC ANSWER CHECKER & PERSISTENCE
+    // =========================================================================
+    function normalizeAnswer(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/×10\^/g, 'e')
+        .replace(/\*10\^/g, 'e');
+    }
+
+    function isInputMatch(userVal, acceptedList) {
+      const normUser = normalizeAnswer(userVal);
+      if (!normUser) return false;
+
+      // Extract numeric part if present
+      const numUser = parseFloat(normUser.replace(/[^0-9eE.+-]/g, ''));
+
+      return acceptedList.some((acc) => {
+        const normAcc = normalizeAnswer(acc);
+        if (normUser === normAcc) return true;
+        const numAcc = parseFloat(normAcc.replace(/[^0-9eE.+-]/g, ''));
+        if (!isNaN(numUser) && !isNaN(numAcc) && numAcc !== 0) {
+          // Allow 1.5% tolerance for rounding differences
+          if (Math.abs(numUser - numAcc) / Math.abs(numAcc) <= 0.015) return true;
+        }
+        return false;
+      });
+    }
+
+    function checkStep(step) {
+      const fbEl = document.getElementById(`feedback-${step.stepId}`);
+      let stepPassed = false;
+
+      if (step.type === 'input') {
+        const inputEl = document.querySelector(`[data-step="${step.stepId}"]`);
+        const ok = isInputMatch(inputEl.value, step.accepted);
+        inputEl.classList.remove('blank-correct', 'blank-incorrect');
+        inputEl.classList.add(ok ? 'blank-correct' : 'blank-incorrect');
+        stepPassed = ok;
+
+        if (fbEl) {
+          fbEl.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+          fbEl.classList.add(ok ? 'text-emerald-700' : 'text-rose-700');
+          fbEl.textContent = ok
+            ? '✓ Correct! Well done.'
+            : '✗ Not quite right — check units, significant figures, or click Hint.';
+        }
+      } else if (step.type === 'dual-input') {
+        let allSubOk = true;
+        step.subInputs.forEach((sub) => {
+          const el = document.querySelector(`[data-step="${sub.id}"]`);
+          const ok = isInputMatch(el.value, sub.accepted);
+          el.classList.remove('blank-correct', 'blank-incorrect');
+          el.classList.add(ok ? 'blank-correct' : 'blank-incorrect');
+          if (!ok) allSubOk = false;
+        });
+        stepPassed = allSubOk;
+        if (fbEl) {
+          fbEl.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+          fbEl.classList.add(allSubOk ? 'text-emerald-700' : 'text-rose-700');
+          fbEl.textContent = allSubOk
+            ? '✓ Both blanks are correct!'
+            : '✗ Check both blanks carefully (highlighted in red/green).';
+        }
+      } else if (step.type === 'reason') {
+        const btn = document.getElementById(`reason-btn-${step.stepId}`);
+        const chosen = selectedReasons[step.stepId];
+        const ok = chosen === step.correctIndex;
+        btn.classList.remove('reason-correct', 'reason-incorrect');
+        btn.classList.add(ok ? 'reason-correct' : 'reason-incorrect');
+        stepPassed = ok;
+
+        if (fbEl) {
+          fbEl.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+          fbEl.classList.add(ok ? 'text-emerald-700' : 'text-rose-700');
+          fbEl.textContent = ok
+            ? '✓ Correct physics principle selected!'
+            : chosen === undefined
+            ? '✗ Please click the ( ) brackets and choose a reason.'
+            : '✗ Incorrect principle — try again or view the Hint.';
+        }
+      }
+      return stepPassed;
+    }
+
+    function checkQuestion(qId) {
+      const q = QUESTIONS_DATA.find((item) => item.id === qId);
+      if (!q) return;
+      q.steps.forEach((s) => checkStep(s));
+      updateScoreBadge();
+      saveStateToLocalStorage();
+    }
+
+    function checkAllAnswers() {
+      QUESTIONS_DATA.forEach((q) => {
+        q.steps.forEach((s) => checkStep(s));
+      });
+      updateScoreBadge();
+      saveStateToLocalStorage();
+    }
+
+    function updateScoreBadge() {
+      let totalSteps = 0;
+      let passedSteps = 0;
+
+      QUESTIONS_DATA.forEach((q) => {
+        q.steps.forEach((s) => {
+          totalSteps += 1;
+          if (s.type === 'input') {
+            const el = document.querySelector(`[data-step="${s.stepId}"]`);
+            if (el && isInputMatch(el.value, s.accepted)) passedSteps += 1;
+          } else if (s.type === 'dual-input') {
+            const allOk = s.subInputs.every((sub) => {
+              const el = document.querySelector(`[data-step="${sub.id}"]`);
+              return el && isInputMatch(el.value, sub.accepted);
+            });
+            if (allOk) passedSteps += 1;
+          } else if (s.type === 'reason') {
+            if (selectedReasons[s.stepId] === s.correctIndex) passedSteps += 1;
+          }
+        });
+      });
+
+      document.getElementById('score-badge').textContent = `${passedSteps} / ${totalSteps}`;
+      const pct = totalSteps > 0 ? Math.round((passedSteps / totalSteps) * 100) : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function toggleStepHint(stepId) {
+      const el = document.getElementById(`hint-${stepId}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleFullExplanation(qId) {
+      const el = document.getElementById(`expl-${qId}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // LocalStorage Persistence
+    const STORAGE_KEY = 'hkdse_2025_phy_sdl_v1';
+
+    function saveStateToLocalStorage() {
+      try {
+        const inputs = {};
+        document.querySelectorAll('.blank-input').forEach((el) => {
+          const key = el.getAttribute('data-step');
+          if (key) inputs[key] = el.value;
+        });
+        const payload = { inputs, reasons: selectedReasons };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadStateFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const payload = JSON.parse(raw);
+        if (payload.inputs) {
+          Object.entries(payload.inputs).forEach(([key, val]) => {
+            const el = document.querySelector(`[data-step="${key}"]`);
+            if (el) el.value = val;
+          });
+        }
+        if (payload.reasons) {
+          Object.entries(payload.reasons).forEach(([stepId, idx]) => {
+            selectedReasons[stepId] = idx;
+            const stepObj = findStepById(stepId);
+            const btn = document.getElementById(`reason-btn-${stepId}`);
+            if (btn && stepObj && stepObj.options[idx] !== undefined) {
+              btn.textContent = `( ${stepObj.options[idx]} )`;
+              btn.classList.remove('text-indigo-700');
+              btn.classList.add('text-slate-900', 'font-semibold');
+            }
+          });
+        }
+        updateScoreBadge();
+      } catch (e) {
+        // Ignore parse errors
+      }
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll('.blank-input').forEach((el) => {
+        el.value = '';
+        el.classList.remove('blank-correct', 'blank-incorrect');
+      });
+      Object.keys(selectedReasons).forEach((k) => delete selectedReasons[k]);
+      document.querySelectorAll('.reason-btn').forEach((btn) => {
+        btn.innerHTML = '( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )';
+        btn.classList.remove('reason-correct', 'reason-incorrect', 'text-slate-900');
+        btn.classList.add('text-indigo-700');
+      });
+      document.querySelectorAll('[id^="feedback-"]').forEach((el) => el.classList.add('hidden'));
+      updateScoreBadge();
+      showToast('All answers and progress have been reset.');
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION & KATEX AUTO-RENDER
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllQuestions();
+      renderPrintableWorksheet();
+      renderKeypadGrid();
+      loadStateFromLocalStorage();
+
+      // Trigger KaTeX rendering once loaded
+      const renderMath = () => {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } else {
+          setTimeout(renderMath, 100);
+        }
+      };
+      renderMath();
+    });
+  </script>
+</body>
+</html>
